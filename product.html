@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shoe details – Shoe Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Same shoe drawing as the home page. -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="shoe" viewBox="0 0 200 100">
+      <path d="M14 74 L18 46 Q20 38 30 40 L62 46 Q80 30 96 26 L104 24 Q112 36 124 44 L174 56 Q192 61 192 74 Z" fill="currentColor"/>
+      <path d="M8 74 L194 74 L194 80 Q194 88 184 88 L20 88 Q8 88 8 78Z" fill="#1b1b1b"/>
+      <path d="M64 48 L76 56 M74 42 L86 50 M84 36 L96 44" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <a class="logo" href="index.html">Shoe Shop</a>
+    <nav><a href="index.html#shoes">Shoes</a><a href="#about">About</a></nav>
+  </header>
+
+  <main>
+    <a class="back" href="index.html#shoes">&larr; Back to all shoes</a>
+    <!-- The shoe's details are filled in here by the script below. -->
+    <div id="product"></div>
+  </main>
+
+  <footer id="about">
+    Shoe Shop is a practice website. Nothing here is for sale.
+  </footer>
+
+  <div class="message" id="message"></div>
+
+  <script src="shoes.js"></script>
+  <script>
+    // 1. Read which shoe to show from the address, e.g. product.html?shoe=ridge-boot
+    const id = new URLSearchParams(window.location.search).get("shoe");
+
+    // 2. Find that shoe in the list from shoes.js
+    const shoe = SHOES.find(function (s) { return s.id === id; });
+    const box = document.getElementById("product");
+
+    if (!shoe) {
+      // Someone typed a wrong address
+      box.innerHTML = '<div class="not-found"><h1>Shoe not found</h1><p><a href="index.html">See all shoes</a></p></div>';
+    } else {
+      // 3. Show the shoe's details
+      document.title = shoe.name + " – Shoe Shop";
+      box.innerHTML =
+        '<div class="details">' +
+          '<div class="picture">' + shoePicture(shoe) + '</div>' +
+          '<div>' +
+            '<div class="category">' + shoe.category + '</div>' +
+            '<h1>' + shoe.name + '</h1>' +
+            '<div class="price">$' + shoe.price + '</div>' +
+            '<p class="description">' + shoe.description + '</p>' +
+            '<strong>Choose your size (US)</strong>' +
+            '<div class="sizes" id="sizes">' +
+              shoe.sizes.map(function (size) { return '<button type="button">' + size + '</button>'; }).join("") +
+            '</div>' +
+            '<button class="buy" id="buy">Buy now</button>' +
+            '<ul class="features">' +
+              shoe.features.map(function (f) { return '<li>' + f + '</li>'; }).join("") +
+            '</ul>' +
+          '</div>' +
+        '</div>';
+
+      // 4. Clicking a size highlights it
+      let chosenSize = null;
+      document.querySelectorAll("#sizes button").forEach(function (button) {
+        button.addEventListener("click", function () {
+          document.querySelectorAll("#sizes button").forEach(function (b) { b.classList.remove("chosen"); });
+          button.classList.add("chosen");
+          chosenSize = button.textContent;
+        });
+      });
+
+      // 5. The fake Buy now button: just shows a message
+      document.getElementById("buy").addEventListener("click", function () {
+        if (!chosenSize) {
+          showMessage("Please choose a size first.");
+        } else {
+          showMessage("Thanks! This is a demo shop, so the " + shoe.name + " (size " + chosenSize + ") wasn't really bought.");
+        }
+      });
+    }
+  </script>
+</body>
+</html>

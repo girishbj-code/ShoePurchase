@@ -1,0 +1,114 @@
+/* Styling shared by index.html and product.html.
+   Change the colours here to restyle the whole site. */
+:root {
+  --accent: #2340e8;   /* blue banner and buttons */
+  --ink: #111111;      /* text colour */
+  --muted: #62656b;    /* grey text */
+  --soft: #f4f4f5;     /* light grey behind each shoe */
+  --line: #e6e6e8;     /* thin borders */
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: #ffffff;
+  line-height: 1.5;
+}
+a { color: inherit; }
+
+/* Top bar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 5vw;
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-size: 22px; font-weight: 800; text-decoration: none; }
+header nav a { text-decoration: none; margin-left: 16px; }
+
+/* Big blue banner (home page) */
+.banner { background: var(--accent); color: #ffffff; padding: 56px 5vw; }
+.banner h1 { font-size: clamp(32px, 6vw, 56px); margin: 0 0 12px; line-height: 1.05; }
+.banner p { font-size: 18px; margin: 0; max-width: 40ch; opacity: 0.9; }
+
+main { padding: 40px 5vw; max-width: 1200px; margin: 0 auto; }
+h2 { font-size: 30px; margin: 0 0 24px; }
+
+/* Grid of shoes (home page) */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+.shoe { display: flex; flex-direction: column; gap: 4px; text-decoration: none; }
+.shoe:hover .picture { transform: translateY(-3px); }
+.shoe h3 { margin: 8px 0 0; font-size: 17px; }
+.category { color: var(--muted); font-size: 14px; }
+.price { font-weight: 700; font-size: 18px; }
+
+/* Shoe picture box (both pages) */
+.picture {
+  background: var(--soft);
+  border-radius: 16px;
+  aspect-ratio: 5 / 4;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+.picture svg { width: 80%; }
+.picture img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Buttons */
+.buy {
+  min-height: 48px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.buy:hover { background: var(--accent); }
+
+/* Shoe details page */
+.back { display: inline-block; margin-bottom: 20px; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--ink); }
+.details { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; }
+.details .picture { aspect-ratio: 1 / 1; }
+.details h1 { font-size: clamp(30px, 4vw, 42px); margin: 4px 0 8px; line-height: 1.1; }
+.details .price { font-size: 24px; }
+.details .description { margin: 16px 0 24px; }
+.sizes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 24px; }
+.sizes button {
+  min-width: 52px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+}
+.sizes button.chosen { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.features { padding-left: 20px; color: var(--muted); margin: 24px 0 0; }
+.not-found { text-align: center; padding: 60px 0; }
+@media (max-width: 700px) {
+  .details { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* Pop-up message after clicking Buy now */
+.message {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 999px;
+  display: none;
+  text-align: center;
+}
+.message.show { display: block; }
+
+footer { padding: 32px 5vw; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
