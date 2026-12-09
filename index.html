@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shoe Shop</title>
+
+  <!-- All the styling for the page lives here. Change the colours below to restyle the whole site. -->
+  <style>
+    :root {
+      --accent: #2340e8;   /* blue banner and buttons */
+      --ink: #111111;      /* text colour */
+      --soft: #f4f4f5;     /* light grey behind each shoe */
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    /* Top bar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 5vw;
+      border-bottom: 1px solid #e6e6e8;
+    }
+    .logo { font-size: 22px; font-weight: 800; }
+    header a { color: var(--ink); text-decoration: none; margin-left: 16px; }
+
+    /* Big blue banner */
+    .banner {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 56px 5vw;
+    }
+    .banner h1 { font-size: clamp(32px, 6vw, 56px); margin: 0 0 12px; line-height: 1.05; }
+    .banner p { font-size: 18px; margin: 0; max-width: 40ch; opacity: 0.9; }
+
+    /* Grid of shoes */
+    main { padding: 40px 5vw; max-width: 1200px; margin: 0 auto; }
+    h2 { font-size: 30px; margin: 0 0 24px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .shoe { display: flex; flex-direction: column; gap: 6px; }
+    .picture {
+      background: var(--soft);
+      border-radius: 16px;
+      aspect-ratio: 5 / 4;
+      display: grid;
+      place-items: center;
+    }
+    .picture svg { width: 80%; }
+    .picture img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+    .shoe h3 { margin: 8px 0 0; font-size: 17px; }
+    .price { font-weight: 700; font-size: 18px; }
+    .buy {
+      margin-top: 6px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .buy:hover { background: var(--accent); }
+
+    /* Pop-up message after clicking Buy now */
+    .message {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      display: none;
+    }
+    .message.show { display: block; }
+
+    footer { padding: 32px 5vw; color: #62656b; font-size: 14px; border-top: 1px solid #e6e6e8; }
+  </style>
+</head>
+<body>
+
+  <!-- A drawing of a shoe, reused for every product. Replace with real photos later (see the note in the shoe list). -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="shoe" viewBox="0 0 200 100">
+      <path d="M14 74 L18 46 Q20 38 30 40 L62 46 Q80 30 96 26 L104 24 Q112 36 124 44 L174 56 Q192 61 192 74 Z" fill="currentColor"/>
+      <path d="M8 74 L194 74 L194 80 Q194 88 184 88 L20 88 Q8 88 8 78Z" fill="#1b1b1b"/>
+      <path d="M64 48 L76 56 M74 42 L86 50 M84 36 L96 44" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="logo">Shoe Shop</div>
+    <nav><a href="#shoes">Shoes</a><a href="#about">About</a></nav>
+  </header>
+
+  <section class="banner">
+    <h1>Shoes made for every step you take.</h1>
+    <p>Running shoes, everyday sneakers, boots and dress shoes.</p>
+  </section>
+
+  <main id="shoes">
+    <h2>Our shoes</h2>
+
+    <!-- THE SHOE LIST. Copy one <div class="shoe"> block to add a shoe; edit the name, colour and price.
+         To use a real photo instead of the drawing, replace the <svg> line with:
+         <img src="my-shoe.jpg" alt="Stride Runner">  and put my-shoe.jpg in the same folder as this file. -->
+    <div class="grid">
+
+      <div class="shoe">
+        <div class="picture"><svg style="color:#ff5a36"><use href="#shoe"/></svg></div>
+        <h3>Stride Runner</h3>
+        <div class="price">$120</div>
+        <button class="buy">Buy now</button>
+      </div>
+
+      <div class="shoe">
+        <div class="picture"><svg style="color:#2fbf8f"><use href="#shoe"/></svg></div>
+        <h3>Pace Lite</h3>
+        <div class="price">$95</div>
+        <button class="buy">Buy now</button>
+      </div>
+
+      <div class="shoe">
+        <div class="picture"><svg style="color:#3c4a5c"><use href="#shoe"/></svg></div>
+        <h3>Cloud Trail</h3>
+        <div class="price">$140</div>
+        <button class="buy">Buy now</button>
+      </div>
+
+      <div class="shoe">
+        <div class="picture"><svg style="color:#d9d4c7"><use href="#shoe"/></svg></div>
+        <h3>Court Classic</h3>
+        <div class="price">$85</div>
+        <button class="buy">Buy now</button>
+      </div>
+
+      <div class="shoe">
+        <div class="picture"><svg style="color:#8a5a34"><use href="#shoe"/></svg></div>
+        <h3>Ridge Boot</h3>
+        <div class="price">$175</div>
+        <button class="buy">Buy now</button>
+      </div>
+
+      <div class="shoe">
+        <div class="picture"><svg style="color:#5b2a1e"><use href="#shoe"/></svg></div>
+        <h3>Evening Derby</h3>
+        <div class="price">$185</div>
+        <button class="buy">Buy now</button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer id="about">
+    Shoe Shop is a practice website. Nothing here is for sale.
+  </footer>
+
+  <div class="message" id="message">Thanks! This is a demo shop, so nothing was bought.</div>
+
+  <!-- The only JavaScript: when any Buy now button is clicked, show the message for 2.5 seconds. -->
+  <script>
+    const message = document.getElementById('message');
+    document.querySelectorAll('.buy').forEach(function (button) {
+      button.addEventListener('click', function () {
+        message.classList.add('show');
+        setTimeout(function () { message.classList.remove('show'); }, 2500);
+      });
+    });
+  </script>
+</body>
+</html>
