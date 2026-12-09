@@ -65,6 +65,18 @@ const SHOES = [
     features: ["Waterproof leather", "Sealed seams", "Warm lined interior"],
     sizes: [7, 8, 9, 10, 11, 12]
   },
+ {
+    id: "ridge-boot2",
+    name: "Ridge Boot Modified",
+    category: "Boots",
+    price: 195,
+    colour: "#8a5a34",
+    photo: "",
+    description: "A sturdy leather boot with sealed seams and a chunky rubber sole. Built for rain, snow and short winters.",
+    features: ["Waterproof leather", "Sealed seams", "Warm lined interior"],
+    sizes: [7, 8, 9, 10, 11, 12]
+  },
+
   {
     id: "evening-derby",
     name: "Evening Derby",
